@@ -21,7 +21,7 @@ import { profile } from '../portfolio';
       <div class="demo-grid">
         {demos.map((demo) => (
           <article class="card">
-            <DemoVideo slug={demo.slug} title={demo.title} />
+            <DemoVideo slug={demo.slug} title={demo.title} portrait={demo.portrait} />
             <div class="card-content">
               <h3>{demo.title}</h3>
               <p>{demo.description}</p>

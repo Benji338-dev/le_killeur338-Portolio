@@ -1,4 +1,32 @@
-export const demos = [
+type Demo = {
+  slug: string;
+  title: string;
+  description: string;
+  portrait?: boolean;
+};
+
+export const demos: Demo[] = [
+  {
+    slug: 'prototype-tir',
+    title: 'Prototype de tir',
+    description: 'Test en jeu du passage en vue subjective, du rechargement et de l’indicateur de munitions.',
+  },
+  {
+    slug: 'index-battle-pass-en-jeu',
+    title: 'Index et Battle Pass en jeu',
+    description: 'Parcours de plusieurs écrans : index paginé, Battle Pass, attente d’un duel et sélection.',
+  },
+  {
+    slug: 'inventaire-de-cartes',
+    title: 'Inventaire de cartes',
+    description: 'Aperçu du chargement, des commandes en jeu et de la collection dans le panneau Deck Inventory.',
+  },
+  {
+    slug: 'hud-format-vertical',
+    title: 'HUD en format vertical',
+    description: 'Aperçu en jeu des raccourcis latéraux et du compteur de monnaie dans un cadrage vertical.',
+    portrait: true,
+  },
   {
     slug: 'quickui-studio',
     title: 'QuickUi+ dans Studio',
@@ -29,7 +57,7 @@ export const demos = [
     title: 'Progression en jeu',
     description: 'Test en jeu avec une barre de progression, des déblocages et des effets visuels.',
   },
-] as const;
+];
 
 export type Artwork = {
   slug: string;

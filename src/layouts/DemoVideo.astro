@@ -4,12 +4,13 @@ import { path } from '../portfolio';
 interface Props {
   slug: string;
   title: string;
+  portrait?: boolean;
 }
 
-const { slug, title } = Astro.props;
+const { slug, title, portrait } = Astro.props;
 ---
 <video
-  class="demo-video"
+  class:list={['demo-video', { 'demo-video-portrait': portrait }]}
   controls
   preload="none"
   playsinline
