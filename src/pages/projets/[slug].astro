@@ -1,0 +1,33 @@
+---
+import Site from '../../layouts/Site.astro';
+import { mediaPath, path, profile, projects } from '../../portfolio';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+<Site title={`${project.title} · ${profile.name}`} description={project.summary}>
+  <article class="detail frame">
+    <a class="back-link" href={`${path()}#projets`}>← Tous les projets</a>
+    <header class="detail-header">
+      <p class="category">{project.example ? `Exemple · ${project.category}` : project.category}</p>
+      <h1>{project.title}<span>.</span></h1>
+      <p>{project.summary}</p>
+    </header>
+    {project.video ? (
+      <video controls preload="metadata" playsinline poster={project.image && mediaPath(project.image.src)}>
+        <source src={mediaPath(project.video.src)} />
+        {project.video.captions && <track kind="captions" label="Français" srclang="fr" src={mediaPath(project.video.captions)} />}
+      </video>
+    ) : project.image ? (
+      <img class="detail-image" src={mediaPath(project.image.src)} alt={project.image.alt} />
+    ) : (
+      <div class:list={['cover', 'detail-cover', project.accent]} aria-hidden="true"><span class="cover-shape"></span></div>
+    )}
+    {project.role && <section><h2>Mon rôle</h2><p>{project.role}</p></section>}
+    {project.contribution && <section><h2>Ma contribution</h2><p>{project.contribution}</p></section>}
+    {project.robloxUrl && <a class="button" href={project.robloxUrl}>Jouer sur Roblox <span aria-hidden="true">↗</span></a>}
+  </article>
+</Site>

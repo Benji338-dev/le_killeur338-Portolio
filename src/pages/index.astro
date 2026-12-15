@@ -1,0 +1,42 @@
+---
+import Site from '../layouts/Site.astro';
+import { mediaPath, path, profile, projects } from '../portfolio';
+---
+<Site title={profile.name} description="Portfolio de projets Roblox Studio.">
+  <section class="hero frame" aria-labelledby="titre">
+    <div class="hero-content">
+      <h1 id="titre">Roblox<br /><span class="outlined">Studio.</span></h1>
+      {profile.introduction && <p>{profile.introduction}</p>}
+      <a class="button" href="#projets">Voir les projets <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-grid"></div>
+      <div class="slab slab-back"></div>
+      <div class="slab slab-middle"></div>
+      <div class="slab slab-front"><span></span></div>
+    </div>
+  </section>
+  <section class="projects frame" id="projets" aria-labelledby="titre-projets">
+    <h2 id="titre-projets">Projets<span>.</span></h2>
+    <div class="project-grid">
+      {projects.map((project) => (
+        <article class="card">
+          <a href={path(`projets/${project.slug}/`)} class="card-link">
+            <div class:list={['cover', project.accent]}>
+              {project.image ? (
+                <img src={mediaPath(project.image.src)} alt={project.image.alt} loading="lazy" />
+              ) : (
+                <span class="cover-shape" aria-hidden="true"></span>
+              )}
+            </div>
+            <div class="card-content">
+              <p class="category">{project.example ? `Exemple · ${project.category}` : project.category}</p>
+              <h3>{project.title} <span aria-hidden="true">↗</span></h3>
+              <p>{project.summary}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Site>

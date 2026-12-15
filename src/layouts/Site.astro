@@ -1,0 +1,31 @@
+---
+import { path, profile } from '../portfolio';
+import '../styles/site.css';
+
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#11121b" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header frame">
+      <a class="brand" href={path()}><span class="brand-mark" aria-hidden="true"></span>{profile.name}</a>
+      <nav aria-label="Navigation principale">
+        <a href={`${path()}#projets`}>Projets</a>
+        {profile.contact && <a href={profile.contact}>Contact ↗</a>}
+      </nav>
+    </header>
+    <main id="contenu"><slot /></main>
+    <footer class="site-footer frame">
+      <span>{profile.name}</span>
+      <a href="#contenu">Retour en haut ↑</a>
+    </footer>
+  </body>
+</html>
