@@ -2,29 +2,33 @@
 import Site from '../layouts/Site.astro';
 import { path, profile } from '../portfolio';
 
+const discord = 'lekilleur338';
 const offers = [
   {
-    name: 'Interface simple',
-    description: 'Un écran pour une action précise.',
-    examples: 'Menu de codes, écran de chargement ou fenêtre de confirmation.',
-    price: 'Sur devis',
-    image: 'menu-codes-apercu.webp',
+    name: 'Frame style Stud',
+    description: 'Un panneau dans le style Stud.',
+    examples: 'Menu de codes ou panneau de paramètres.',
+    price: '1 000',
+    unit: 'Robux / frame',
+    image: 'galerie/menu-codes-apercu.webp',
     accent: 'cyan',
   },
   {
-    name: 'Interface complète',
-    description: 'Un écran avec plusieurs sections ou états visuels.',
-    examples: 'Échange, inventaire ou panneau de progression.',
-    price: 'Sur devis',
-    image: 'interface-echange-apercu.webp',
+    name: 'Frame complexe',
+    description: 'Un panneau avec plusieurs zones ou états visuels.',
+    examples: 'Interface d’échange, inventaire ou progression.',
+    price: '2 500',
+    unit: 'Robux / frame',
+    image: 'galerie/interface-echange-apercu.webp',
     accent: 'violet',
   },
   {
-    name: 'Pack d’interfaces',
-    description: 'Plusieurs écrans dans le même style.',
-    examples: 'HUD, menus de jeu et ensemble de boutons assortis.',
-    price: 'Sur devis',
-    image: 'interface-rebirth-apercu.webp',
+    name: 'HUD',
+    description: 'Les informations visibles pendant le jeu.',
+    examples: 'Barres de progression, compteurs et raccourcis.',
+    price: '1 000',
+    unit: 'Robux / HUD',
+    image: 'demos/progression-en-jeu.webp',
     accent: 'lime',
   },
 ];
@@ -33,18 +37,18 @@ const offers = [
   <div class="pricing frame">
     <header class="pricing-header">
       <h1>Tarifs <span class="outlined">UI.</span></h1>
-      <p>Création d’interfaces pour Roblox Studio.</p>
+      <p>Interfaces Roblox Studio. L’animation est incluse pour chaque frame.</p>
     </header>
 
     <ul class="pricing-grid" aria-label="Formules UI">
       {offers.map((offer) => (
         <li class:list={['pricing-card', `pricing-${offer.accent}`]}>
           <div class="pricing-cover">
-            <img src={path(`media/galerie/${offer.image}`)} alt="" />
+            <img src={path(`media/${offer.image}`)} alt="" />
           </div>
           <div class="pricing-body">
             <h2>{offer.name}</h2>
-            <p class="pricing-amount">{offer.price}</p>
+            <p class="pricing-amount">{offer.price} <span>{offer.unit}</span></p>
             <p>{offer.description}</p>
             <p class="pricing-examples">{offer.examples}</p>
           </div>
@@ -52,12 +56,43 @@ const offers = [
       ))}
     </ul>
 
-    <div class="pricing-footer">
-      {profile.contact && <a class="button" href={profile.contact}>Discuter d’une UI <span aria-hidden="true">↗</span></a>}
-      <a class="back-link" href={`${path('galerie/')}#visuels-de-jeu`}>Voir les interfaces réalisées <span aria-hidden="true">↗</span></a>
-    </div>
+    <section class="pricing-footer" aria-labelledby="titre-remises">
+      <div>
+        <h2 id="titre-remises">Remises sur les frames</h2>
+        <dl class="pricing-discounts">
+          <div><dt>3 frames</dt><dd>−10 %</dd></div>
+          <div><dt>5 frames</dt><dd>−20 %</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h2>Commander sur Discord</h2>
+        <p class="pricing-discord">
+          <strong id="discord-username">{discord}</strong>
+          <button type="button" class="button button-secondary" id="copy-discord">Copier le pseudo</button>
+        </p>
+        <span class="copy-status" role="status" id="copy-status"></span>
+      </div>
+    </section>
+    <a class="back-link" href={`${path('galerie/')}#visuels-de-jeu`}>Voir les interfaces réalisées <span aria-hidden="true">↗</span></a>
   </div>
 </Site>
+
+<script>
+  const copyButton = document.querySelector('#copy-discord');
+  const username = document.querySelector('#discord-username');
+  const status = document.querySelector('#copy-status');
+
+  copyButton?.addEventListener('click', async () => {
+    if (!username?.textContent || !status) return;
+
+    try {
+      await navigator.clipboard.writeText(username.textContent);
+      status.textContent = 'Pseudo copié.';
+    } catch {
+      status.textContent = 'Tu peux sélectionner le pseudo pour le copier.';
+    }
+  });
+</script>
 
 <style>
   .pricing { padding-block: clamp(2.5rem, 6vw, 5rem); }
@@ -94,6 +129,20 @@ const offers = [
   .pricing-body h2 { margin: 0; font-size: 1.25rem; }
   .pricing-body p { margin: .6rem 0 0; line-height: 1.5; }
   .pricing-body .pricing-amount { margin: .45rem 0 .9rem; color: var(--offer-color); font-weight: 800; font-size: 1.65rem; }
+  .pricing-amount span { font-size: .85rem; font-weight: 650; color: var(--muted); }
   .pricing-examples { color: var(--muted); font-size: .9rem; }
-  .pricing-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+  .pricing-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+    margin-block: 1.75rem 1rem;
+    border-block: 1px solid var(--line);
+  }
+  .pricing-footer h2 { margin: 0 0 .65rem; font-size: 1.1rem; }
+  .pricing-discounts, .pricing-discord { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin: 0; }
+  .pricing-discounts div { display: flex; align-items: center; gap: .65rem; padding: .55rem .7rem; border: 1px solid var(--line); }
+  .pricing-discounts dd { margin: 0; color: var(--accent); font-weight: 800; }
+  .pricing-discord button { cursor: pointer; min-height: 36px; font-size: .85rem; }
+  .copy-status { display: block; min-height: 1.25rem; margin-top: .35rem; color: var(--muted); font-size: .85rem; }
 </style>
