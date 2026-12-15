@@ -65,6 +65,12 @@ export type Artwork = {
   alt: string;
 };
 
+export const tradeArtwork: Artwork = {
+  slug: 'interface-echange',
+  title: 'Interface d’échange',
+  alt: 'Écran d’échange dans Roblox Studio avec un inventaire à gauche et deux offres en colonnes, l’une violette et l’autre bleue.',
+};
+
 export const artworkGroups: { id: string; title: string; items: Artwork[] }[] = [
   {
     id: 'quickui',
@@ -83,6 +89,7 @@ export const artworkGroups: { id: string; title: string; items: Artwork[] }[] = 
     id: 'visuels-de-jeu',
     title: 'Interfaces et visuels de jeu',
     items: [
+      tradeArtwork,
       { slug: 'interface-rebirth', title: 'Interface Rebirth', alt: 'Panneau violet avec multiplicateurs, prérequis, barre de progression et boutons Rebirth et Skip.' },
       { slug: 'raccourcis-menu', title: 'Raccourcis de menu', alt: 'Six boutons illustrés pour Rebirth, Trade, Index, Quest, Codes et Settings.' },
       { slug: 'recompenses-et-admin', title: 'Récompenses et administration', alt: 'Deux panneaux pour les récompenses de temps de jeu et les actions d’administration.' },

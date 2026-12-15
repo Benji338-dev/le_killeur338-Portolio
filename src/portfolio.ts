@@ -1,3 +1,5 @@
+import { tradeArtwork } from './gallery';
+
 export const profile = {
   name: 'le_killeur338',
   introduction: 'Je crée des interfaces, des scripts et des plugins pour Roblox Studio.',
@@ -41,6 +43,17 @@ export const projects: Project[] = [
       alt: '',
     },
     accent: 'blue',
+  },
+  {
+    slug: tradeArtwork.slug,
+    title: tradeArtwork.title,
+    category: 'Interface en jeu · Roblox Studio',
+    summary: 'Un prototype de fenêtre d’échange avec un inventaire et une colonne d’offre pour chaque joueur.',
+    image: {
+      src: `media/galerie/${tradeArtwork.slug}.webp`,
+      alt: tradeArtwork.alt,
+    },
+    accent: 'pink',
   },
   {
     slug: 'panneau-parametres',
