@@ -20,6 +20,7 @@ const { title, description } = Astro.props;
       <nav aria-label="Navigation principale">
         <a href={`${path()}#projets`}>Projets</a>
         <a href={path('galerie/')} aria-current={Astro.url.pathname === path('galerie/') ? 'page' : undefined}>Galerie</a>
+        <a href={path('tarifs/')} aria-current={Astro.url.pathname === path('tarifs/') ? 'page' : undefined}>Tarifs UI</a>
         <a href={profile.youtube}>YouTube ↗</a>
         {profile.contact && <a href={profile.contact}>Contact ↗</a>}
       </nav>

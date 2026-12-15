@@ -1,0 +1,99 @@
+---
+import Site from '../layouts/Site.astro';
+import { path, profile } from '../portfolio';
+
+const offers = [
+  {
+    name: 'Interface simple',
+    description: 'Un écran pour une action précise.',
+    examples: 'Menu de codes, écran de chargement ou fenêtre de confirmation.',
+    price: 'Sur devis',
+    image: 'menu-codes-apercu.webp',
+    accent: 'cyan',
+  },
+  {
+    name: 'Interface complète',
+    description: 'Un écran avec plusieurs sections ou états visuels.',
+    examples: 'Échange, inventaire ou panneau de progression.',
+    price: 'Sur devis',
+    image: 'interface-echange-apercu.webp',
+    accent: 'violet',
+  },
+  {
+    name: 'Pack d’interfaces',
+    description: 'Plusieurs écrans dans le même style.',
+    examples: 'HUD, menus de jeu et ensemble de boutons assortis.',
+    price: 'Sur devis',
+    image: 'interface-rebirth-apercu.webp',
+    accent: 'lime',
+  },
+];
+---
+<Site title={`Tarifs UI · ${profile.name}`} description="Tarifs de création d’interfaces pour Roblox Studio.">
+  <div class="pricing frame">
+    <header class="pricing-header">
+      <h1>Tarifs <span class="outlined">UI.</span></h1>
+      <p>Création d’interfaces pour Roblox Studio.</p>
+    </header>
+
+    <ul class="pricing-grid" aria-label="Formules UI">
+      {offers.map((offer) => (
+        <li class:list={['pricing-card', `pricing-${offer.accent}`]}>
+          <div class="pricing-cover">
+            <img src={path(`media/galerie/${offer.image}`)} alt="" />
+          </div>
+          <div class="pricing-body">
+            <h2>{offer.name}</h2>
+            <p class="pricing-amount">{offer.price}</p>
+            <p>{offer.description}</p>
+            <p class="pricing-examples">{offer.examples}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="pricing-footer">
+      {profile.contact && <a class="button" href={profile.contact}>Discuter d’une UI <span aria-hidden="true">↗</span></a>}
+      <a class="back-link" href={`${path('galerie/')}#visuels-de-jeu`}>Voir les interfaces réalisées <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</Site>
+
+<style>
+  .pricing { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .pricing-header { margin-bottom: 2rem; }
+  .pricing-header h1 {
+    margin: 0;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    font-weight: 950;
+    letter-spacing: -.075em;
+    line-height: 1;
+  }
+  .pricing-header p { color: var(--muted); margin: .85rem 0 0; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .pricing-cyan { --offer-color: #9bddff; }
+  .pricing-violet { --offer-color: #cabbff; }
+  .pricing-lime { --offer-color: var(--accent); }
+  .pricing-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--offer-color);
+    background: #1b1c29;
+  }
+  .pricing-cover { aspect-ratio: 16 / 9; background: #151624; }
+  .pricing-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pricing-body { padding: clamp(1rem, 2.4vw, 1.65rem); }
+  .pricing-body h2 { margin: 0; font-size: 1.25rem; }
+  .pricing-body p { margin: .6rem 0 0; line-height: 1.5; }
+  .pricing-body .pricing-amount { margin: .45rem 0 .9rem; color: var(--offer-color); font-weight: 800; font-size: 1.65rem; }
+  .pricing-examples { color: var(--muted); font-size: .9rem; }
+  .pricing-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+</style>
