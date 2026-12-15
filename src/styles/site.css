@@ -67,6 +67,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   font-weight: 750;
 }
 .button:hover { background: #e2ffb5; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.button-secondary { background: #1b1c29; color: #f5f4ff; border-color: #6d6c84; }
+.button-secondary:hover { background: #2a2a3d; color: var(--accent); border-color: var(--accent); }
 
 .hero-art {
   position: absolute;
@@ -164,6 +167,21 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .project-media .back-link { display: inline-block; margin-top: .65rem; }
 .video-frame { aspect-ratio: 16 / 9; }
 .stats-frame { height: 29rem; }
+.gallery { padding-block: 3.5rem 5rem; }
+.gallery-header h1 { margin: 0 0 1.25rem; font-size: clamp(3.2rem, 9vw, 6.5rem); letter-spacing: -.075em; line-height: 1; }
+.gallery-header h1 span, .site-header nav [aria-current="page"] { color: var(--accent); }
+.gallery-header nav { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; color: var(--muted); }
+.gallery-header nav a:hover { color: var(--accent); }
+.gallery-section { margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.gallery-section h2 { margin: 0 0 1rem; font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.045em; }
+.demo-grid, .artwork-grid { display: grid; gap: 1rem; }
+.demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.artwork-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.demo-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0c0d13; object-fit: contain; }
+.artwork { margin: 0; }
+.artwork a { display: block; aspect-ratio: 1; padding: .55rem; background: #14151f; }
+.artwork img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.artwork figcaption { padding: .7rem .85rem; font-size: .9rem; }
 
 @media (max-width: 760px) {
   .hero { min-height: 410px; }
@@ -178,4 +196,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .hero-art { right: -1rem; }
   .hero h1 { font-size: clamp(4rem, 17vw, 6.2rem); }
   .project-grid { grid-template-columns: 1fr; }
+  .demo-grid { grid-template-columns: 1fr; }
+  .artwork-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

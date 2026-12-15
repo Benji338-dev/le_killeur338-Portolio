@@ -1,0 +1,20 @@
+---
+import { path } from '../portfolio';
+
+interface Props {
+  slug: string;
+  title: string;
+}
+
+const { slug, title } = Astro.props;
+---
+<video
+  class="demo-video"
+  controls
+  preload="none"
+  playsinline
+  poster={path(`media/demos/${slug}.webp`)}
+  aria-label={title}
+>
+  <source src={path(`media/demos/${slug}.mp4`)} type="video/mp4" />
+</video>

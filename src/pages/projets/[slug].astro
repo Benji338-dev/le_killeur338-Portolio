@@ -1,5 +1,7 @@
 ---
 import Site from '../../layouts/Site.astro';
+import DemoVideo from '../../layouts/DemoVideo.astro';
+import { demos } from '../../gallery';
 import { mediaPath, path, profile, projects } from '../../portfolio';
 
 export function getStaticPaths() {
@@ -7,6 +9,7 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const demo = demos.find((item) => item.slug === project.demoSlug);
 ---
 <Site title={`${project.title} · ${profile.name}`} description={project.summary}>
   <article class="detail frame">
@@ -39,6 +42,13 @@ const { project } = Astro.props;
       <img class="detail-image" src={mediaPath(project.image.src)} alt={project.image.alt} />
     ) : (
       <div class:list={['cover', 'detail-cover', project.accent]} aria-hidden="true"><span class="cover-shape"></span></div>
+    )}
+    {demo && (
+      <section class="project-media" aria-labelledby="titre-clip-studio">
+        <h2 id="titre-clip-studio">Aperçu dans Roblox Studio</h2>
+        <DemoVideo slug={demo.slug} title={demo.title} />
+        <p>{demo.description}</p>
+      </section>
     )}
     {project.role && <section><h2>Mon rôle</h2><p>{project.role}</p></section>}
     {project.contribution && <section><h2>Ma contribution</h2><p>{project.contribution}</p></section>}

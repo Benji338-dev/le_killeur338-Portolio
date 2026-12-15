@@ -16,6 +16,7 @@ type Project = {
   storeUrl?: string;
   statsUrl?: string;
   youtubeId?: string;
+  demoSlug?: string;
   image?: { src: string; alt: string };
   video?: { src: string; captions?: string };
   accent: 'blue' | 'lime' | 'pink';
@@ -32,6 +33,7 @@ export const projects: Project[] = [
     storeUrl: 'https://create.roblox.com/store/asset/70548097894276/Quickui',
     statsUrl: 'https://quickui-stats.lekilleur338.workers.dev/',
     youtubeId: 'gbvQhPKFvH4',
+    demoSlug: 'quickui-studio',
     image: {
       src: 'https://tr.rbxcdn.com/180DAY-023150fd15b31fa0bfad22789f1d216f/250/250/Image/Webp/noFilter',
       alt: '',
