@@ -1,7 +1,8 @@
 export const profile = {
   name: 'le_killeur338',
-  introduction: '',
+  introduction: 'Je crée des interfaces, des scripts et des plugins pour Roblox Studio.',
   contact: '',
+  youtube: 'https://www.youtube.com/@Nebi_338',
 };
 
 type Project = {
@@ -12,37 +13,46 @@ type Project = {
   role?: string;
   contribution?: string;
   robloxUrl?: string;
+  storeUrl?: string;
+  statsUrl?: string;
+  youtubeId?: string;
   image?: { src: string; alt: string };
   video?: { src: string; captions?: string };
   accent: 'blue' | 'lime' | 'pink';
-  example?: boolean;
 };
 
-// Les fiches ci-dessous servent d'exemples. Remplace-les par tes projets.
 export const projects: Project[] = [
   {
-    slug: 'systeme-de-jeu',
-    title: 'Système de jeu',
-    category: 'Scripting · Luau',
-    summary: 'Une fiche pour présenter une mécanique ou un système en action.',
+    slug: 'quickui',
+    title: 'QuickUi+',
+    category: 'Plugin Roblox Studio · UI',
+    summary: 'Un plugin pour créer, animer et redimensionner des interfaces dans Roblox Studio.',
+    role: 'Création et publication du plugin sur le Creator Store.',
+    contribution: 'QuickUi+ réunit un générateur de tweens pour les boutons et les textes, un animateur d’interfaces, un outil vectoriel et la mise à l’échelle automatique.',
+    storeUrl: 'https://create.roblox.com/store/asset/70548097894276/Quickui',
+    statsUrl: 'https://quickui-stats.lekilleur338.workers.dev/',
+    youtubeId: 'gbvQhPKFvH4',
+    image: {
+      src: 'https://tr.rbxcdn.com/180DAY-023150fd15b31fa0bfad22789f1d216f/250/250/Image/Webp/noFilter',
+      alt: '',
+    },
     accent: 'blue',
-    example: true,
   },
   {
-    slug: 'environnement',
-    title: 'Environnement',
-    category: 'Building · Level design',
-    summary: 'Une fiche pour montrer une map et les détails de sa construction.',
-    accent: 'lime',
-    example: true,
-  },
-  {
-    slug: 'interface-en-jeu',
-    title: 'Interface en jeu',
-    category: 'UI · UX',
-    summary: 'Une fiche pour montrer une interface et la façon dont on l’utilise.',
+    slug: 'panneau-parametres',
+    title: 'Panneau de paramètres',
+    category: 'Interface en jeu',
+    summary: 'Une démonstration vidéo d’un panneau de paramètres pour Roblox.',
+    youtubeId: 'YMPzfQdNkDE',
     accent: 'pink',
-    example: true,
+  },
+  {
+    slug: 'test-tycoon',
+    title: 'Test de tycoon',
+    category: 'Prototype Roblox',
+    summary: 'Un aperçu en vidéo d’un test de tycoon dans Roblox.',
+    youtubeId: '1B3oKr1wCK0',
+    accent: 'lime',
   },
 ];
 

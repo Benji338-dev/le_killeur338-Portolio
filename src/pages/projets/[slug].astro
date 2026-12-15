@@ -12,11 +12,25 @@ const { project } = Astro.props;
   <article class="detail frame">
     <a class="back-link" href={`${path()}#projets`}>← Tous les projets</a>
     <header class="detail-header">
-      <p class="category">{project.example ? `Exemple · ${project.category}` : project.category}</p>
+      <p class="category">{project.category}</p>
       <h1>{project.title}<span>.</span></h1>
       <p>{project.summary}</p>
     </header>
-    {project.video ? (
+    {project.storeUrl && <a class="button store-button" href={project.storeUrl}>Voir sur le Creator Store <span aria-hidden="true">↗</span></a>}
+    {project.youtubeId ? (
+      <section class="project-media" aria-labelledby="titre-demo">
+        <h2 id="titre-demo">Démonstration</h2>
+        <iframe
+          class="video-frame"
+          src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
+          title={`Démonstration vidéo de ${project.title}`}
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+        <a class="back-link" href={`https://www.youtube.com/watch?v=${project.youtubeId}`}>Regarder sur YouTube ↗</a>
+      </section>
+    ) : project.video ? (
       <video controls preload="metadata" playsinline poster={project.image && mediaPath(project.image.src)}>
         <source src={mediaPath(project.video.src)} />
         {project.video.captions && <track kind="captions" label="Français" srclang="fr" src={mediaPath(project.video.captions)} />}
@@ -28,6 +42,18 @@ const { project } = Astro.props;
     )}
     {project.role && <section><h2>Mon rôle</h2><p>{project.role}</p></section>}
     {project.contribution && <section><h2>Ma contribution</h2><p>{project.contribution}</p></section>}
+    {project.statsUrl && (
+      <section class="project-media" aria-labelledby="titre-stats">
+        <h2 id="titre-stats">Statistiques d’utilisation</h2>
+        <iframe
+          class="stats-frame"
+          src={project.statsUrl}
+          title={`Statistiques d’utilisation de ${project.title}`}
+          loading="lazy"
+        ></iframe>
+        <a class="back-link" href={project.statsUrl}>Ouvrir les statistiques ↗</a>
+      </section>
+    )}
     {project.robloxUrl && <a class="button" href={project.robloxUrl}>Jouer sur Roblox <span aria-hidden="true">↗</span></a>}
   </article>
 </Site>

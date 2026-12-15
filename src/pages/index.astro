@@ -22,15 +22,17 @@ import { mediaPath, path, profile, projects } from '../portfolio';
       {projects.map((project) => (
         <article class="card">
           <a href={path(`projets/${project.slug}/`)} class="card-link">
-            <div class:list={['cover', project.accent]}>
+            <div class:list={['cover', project.accent, { 'cover-artwork': project.storeUrl }]}>
               {project.image ? (
                 <img src={mediaPath(project.image.src)} alt={project.image.alt} loading="lazy" />
+              ) : project.youtubeId ? (
+                <img src={`https://i.ytimg.com/vi/${project.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" />
               ) : (
                 <span class="cover-shape" aria-hidden="true"></span>
               )}
             </div>
             <div class="card-content">
-              <p class="category">{project.example ? `Exemple · ${project.category}` : project.category}</p>
+              <p class="category">{project.category}</p>
               <h3>{project.title} <span aria-hidden="true">↗</span></h3>
               <p>{project.summary}</p>
             </div>
