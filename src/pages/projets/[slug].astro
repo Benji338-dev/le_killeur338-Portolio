@@ -15,30 +15,30 @@ const artworkGroup = artworkGroups.find((group) => group.id === project.artworkG
 ---
 <Site title={`${project.title} · ${profile.name}`} description={project.summary}>
   <article class="detail frame">
-    <a class="back-link" href={`${path()}#projets`}>← Tous les projets</a>
+    <a class="back-link" href={`${path()}#projets`}>← All projects</a>
     <header class="detail-header">
       <p class="category">{project.category}</p>
       <h1>{project.title}<span>.</span></h1>
       <p>{project.summary}</p>
     </header>
-    {project.storeUrl && <a class="button store-button" href={project.storeUrl}>Voir sur le Creator Store <span aria-hidden="true">↗</span></a>}
+    {project.storeUrl && <a class="button store-button" href={project.storeUrl}>View on the Creator Store <span aria-hidden="true">↗</span></a>}
     {project.youtubeId ? (
       <section class="project-media" aria-labelledby="titre-demo">
-        <h2 id="titre-demo">Démonstration</h2>
+        <h2 id="titre-demo">Demo</h2>
         <iframe
           class="video-frame"
           src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
-          title={`Démonstration vidéo de ${project.title}`}
+          title={`${project.title} video demo`}
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen
         ></iframe>
-        <a class="back-link" href={`https://www.youtube.com/watch?v=${project.youtubeId}`}>Regarder sur YouTube ↗</a>
+        <a class="back-link" href={`https://www.youtube.com/watch?v=${project.youtubeId}`}>Watch on YouTube ↗</a>
       </section>
     ) : project.video ? (
       <video controls preload="metadata" playsinline poster={project.image && mediaPath(project.image.src)}>
         <source src={mediaPath(project.video.src)} />
-        {project.video.captions && <track kind="captions" label="Français" srclang="fr" src={mediaPath(project.video.captions)} />}
+        {project.video.captions && <track kind="captions" label="French" srclang="fr" src={mediaPath(project.video.captions)} />}
       </video>
     ) : project.image ? (
       <img class="detail-image" src={mediaPath(project.image.src)} alt={project.image.alt} />
@@ -47,32 +47,32 @@ const artworkGroup = artworkGroups.find((group) => group.id === project.artworkG
     )}
     {demo && (
       <section class="project-media" aria-labelledby="titre-clip-studio">
-        <h2 id="titre-clip-studio">Aperçu dans Roblox Studio</h2>
+        <h2 id="titre-clip-studio">Roblox Studio Preview</h2>
         <DemoVideo slug={demo.slug} title={demo.title} />
         <p>{demo.description}</p>
       </section>
     )}
-    {project.role && <section><h2>Mon rôle</h2><p>{project.role}</p></section>}
-    {project.contribution && <section><h2>Ma contribution</h2><p>{project.contribution}</p></section>}
+    {project.role && <section><h2>My Role</h2><p>{project.role}</p></section>}
+    {project.contribution && <section><h2>My Contribution</h2><p>{project.contribution}</p></section>}
     {project.statsUrl && (
       <section class="project-media" aria-labelledby="titre-stats">
-        <h2 id="titre-stats">Statistiques d’utilisation</h2>
-        <p>Ces statistiques couvrent uniquement les installations de QuickUi+ pour lesquelles les requêtes HTTP ont été autorisées dans Roblox Studio. « Active now » indique combien de ces installations ont le panneau ouvert en ce moment.</p>
+        <h2 id="titre-stats">Usage Statistics</h2>
+        <p>These statistics only include QuickUi+ installations that have allowed HTTP requests in Roblox Studio. “Active now” shows how many of those installations currently have the panel open.</p>
         <iframe
           class="stats-frame"
           src={project.statsUrl}
-          title={`Statistiques d’utilisation de ${project.title}`}
+          title={`${project.title} usage statistics`}
           loading="lazy"
         ></iframe>
-        <a class="back-link" href={project.statsUrl}>Ouvrir les statistiques ↗</a>
+        <a class="back-link" href={project.statsUrl}>Open the stats dashboard ↗</a>
       </section>
     )}
     {artworkGroup && (
       <section class="project-media" aria-labelledby="titre-captures">
-        <h2 id="titre-captures">Captures et visuels</h2>
+        <h2 id="titre-captures">Screenshots and Artwork</h2>
         <ArtworkGrid items={artworkGroup.items} />
       </section>
     )}
-    {project.robloxUrl && <a class="button" href={project.robloxUrl}>Jouer sur Roblox <span aria-hidden="true">↗</span></a>}
+    {project.robloxUrl && <a class="button" href={project.robloxUrl}>Play on Roblox <span aria-hidden="true">↗</span></a>}
   </article>
 </Site>

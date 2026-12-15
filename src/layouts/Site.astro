@@ -5,7 +5,7 @@ import '../styles/site.css';
 const { title, description } = Astro.props;
 ---
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,13 +14,13 @@ const { title, description } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
+    <a class="skip" href="#contenu">Skip to content</a>
     <header class="site-header frame">
       <a class="brand" href={path()}><span class="brand-mark" aria-hidden="true"></span>{profile.name}</a>
-      <nav aria-label="Navigation principale">
-        <a href={`${path()}#projets`}>Projets</a>
-        <a href={path('galerie/')} aria-current={Astro.url.pathname === path('galerie/') ? 'page' : undefined}>Galerie</a>
-        <a href={path('tarifs/')} aria-current={Astro.url.pathname === path('tarifs/') ? 'page' : undefined}>Tarifs UI</a>
+      <nav aria-label="Main navigation">
+        <a href={`${path()}#projets`}>Projects</a>
+        <a href={path('galerie/')} aria-current={Astro.url.pathname === path('galerie/') ? 'page' : undefined}>Gallery</a>
+        <a href={path('tarifs/')} aria-current={Astro.url.pathname === path('tarifs/') ? 'page' : undefined}>UI Pricing</a>
         <a href={profile.youtube}>YouTube ↗</a>
         {profile.contact && <a href={profile.contact}>Contact ↗</a>}
       </nav>
@@ -28,7 +28,7 @@ const { title, description } = Astro.props;
     <main id="contenu"><slot /></main>
     <footer class="site-footer frame">
       <span>{profile.name}</span>
-      <a href="#contenu">Retour en haut ↑</a>
+      <a href="#contenu">Back to top ↑</a>
     </footer>
   </body>
 </html>

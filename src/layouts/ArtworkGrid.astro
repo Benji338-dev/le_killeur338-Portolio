@@ -11,7 +11,7 @@ const { items } = Astro.props;
 <div class="artwork-grid">
   {items.map((art) => (
     <figure class="artwork card">
-      <a href={path(`media/galerie/${art.slug}.webp`)} aria-label={`Agrandir ${art.title}. ${art.alt}`}>
+      <a href={path(`media/galerie/${art.slug}.webp`)} aria-label={`Enlarge ${art.title}. ${art.alt}`}>
         <img src={path(`media/galerie/${art.slug}-apercu.webp`)} alt={art.alt} loading="lazy" decoding="async" />
       </a>
       <figcaption>{art.title}</figcaption>

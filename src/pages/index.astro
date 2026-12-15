@@ -2,14 +2,14 @@
 import Site from '../layouts/Site.astro';
 import { mediaPath, path, profile, projects } from '../portfolio';
 ---
-<Site title={profile.name} description="Portfolio de projets Roblox Studio.">
+<Site title={profile.name} description="A portfolio of Roblox Studio projects.">
   <section class="hero frame" aria-labelledby="titre">
     <div class="hero-content">
       <h1 id="titre">Roblox<br /><span class="outlined">Studio.</span></h1>
       {profile.introduction && <p>{profile.introduction}</p>}
       <div class="hero-actions">
-        <a class="button" href="#projets">Voir les projets <span aria-hidden="true">↓</span></a>
-        <a class="button button-secondary" href={path('galerie/')}>Voir la galerie <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#projets">View projects <span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href={path('galerie/')}>Explore the gallery <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -20,7 +20,7 @@ import { mediaPath, path, profile, projects } from '../portfolio';
     </div>
   </section>
   <section class="projects frame" id="projets" aria-labelledby="titre-projets">
-    <h2 id="titre-projets">Projets<span>.</span></h2>
+    <h2 id="titre-projets">Projects<span>.</span></h2>
     <div class="project-grid">
       {projects.map((project) => (
         <article class="card">

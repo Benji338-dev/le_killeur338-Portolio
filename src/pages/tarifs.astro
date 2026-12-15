@@ -5,20 +5,20 @@ import { path, profile } from '../portfolio';
 const discord = 'lekilleur338';
 const offers = [
   {
-    name: 'Frame style Stud',
-    description: 'Un panneau dans le style Stud.',
-    examples: 'Menu de codes ou panneau de paramètres.',
-    price: '1 000',
+    name: 'Stud-Style Frame',
+    description: 'A Roblox UI panel with a classic studded look.',
+    examples: 'Codes menu or settings panel.',
+    price: '1,000',
     unit: 'Robux / frame',
     image: 'tarifs/stud-inventaire.webp',
-    imageAlt: 'Fenêtre violette Trails Inventory avec six niveaux de rareté, des boutons colorés et un décor Roblox style Stud.',
+    imageAlt: 'Purple Trails Inventory window with six rarity tiers and colorful buttons in a studded Roblox environment.',
     accent: 'cyan',
   },
   {
-    name: 'Frame complexe',
-    description: 'Un panneau avec plusieurs zones ou états visuels.',
-    examples: 'Interface d’échange, inventaire ou progression.',
-    price: '2 500',
+    name: 'Complex Frame',
+    description: 'A panel with multiple sections or visual states.',
+    examples: 'Trade window, inventory, or progression panel.',
+    price: '2,500',
     unit: 'Robux / frame',
     image: 'galerie/interface-echange-apercu.webp',
     imageAlt: '',
@@ -26,24 +26,24 @@ const offers = [
   },
   {
     name: 'HUD',
-    description: 'Les informations visibles pendant le jeu.',
-    examples: 'Barres de progression, compteurs et raccourcis.',
-    price: '1 000',
+    description: 'An on-screen display for information players need during gameplay.',
+    examples: 'Progress bars, counters, and shortcuts.',
+    price: '1,000',
     unit: 'Robux / HUD',
     image: 'tarifs/hud-collection.webp',
-    imageAlt: 'HUD avec raccourcis à gauche, niveau et monnaie en bas à gauche et commandes de boosters en bas au centre.',
+    imageAlt: 'A HUD with shortcuts on the left, level and currency in the lower left, and booster controls at the bottom center.',
     accent: 'lime',
   },
 ];
 ---
-<Site title={`Tarifs UI · ${profile.name}`} description="Tarifs de création d’interfaces pour Roblox Studio.">
+<Site title={`UI Pricing · ${profile.name}`} description="Pricing for custom Roblox Studio interfaces.">
   <div class="pricing frame">
     <header class="pricing-header">
-      <h1>Tarifs <span class="outlined">UI.</span></h1>
-      <p>Interfaces Roblox Studio. L’animation est incluse pour chaque frame.</p>
+      <h1>UI <span class="outlined">Pricing.</span></h1>
+      <p>Custom interfaces for Roblox Studio. Every frame includes animation.</p>
     </header>
 
-    <ul class="pricing-grid" aria-label="Formules UI">
+    <ul class="pricing-grid" aria-label="UI pricing options">
       {offers.map((offer) => (
         <li class:list={['pricing-card', `pricing-${offer.accent}`]}>
           <div class="pricing-cover">
@@ -61,22 +61,22 @@ const offers = [
 
     <section class="pricing-footer" aria-labelledby="titre-remises">
       <div>
-        <h2 id="titre-remises">Remises sur les frames</h2>
+        <h2 id="titre-remises">Frame Bundle Discounts</h2>
         <dl class="pricing-discounts">
-          <div><dt>3 frames</dt><dd>−10 %</dd></div>
-          <div><dt>5 frames</dt><dd>−20 %</dd></div>
+          <div><dt>3 frames</dt><dd>10% off</dd></div>
+          <div><dt>5 frames</dt><dd>20% off</dd></div>
         </dl>
       </div>
       <div>
-        <h2>Commander sur Discord</h2>
+        <h2>Order on Discord</h2>
         <p class="pricing-discord">
           <strong id="discord-username">{discord}</strong>
-          <button type="button" class="button button-secondary" id="copy-discord">Copier le pseudo</button>
+          <button type="button" class="button button-secondary" id="copy-discord">Copy username</button>
         </p>
         <span class="copy-status" role="status" id="copy-status"></span>
       </div>
     </section>
-    <a class="back-link" href={`${path('galerie/')}#visuels-de-jeu`}>Voir les interfaces réalisées <span aria-hidden="true">↗</span></a>
+    <a class="back-link" href={`${path('galerie/')}#visuels-de-jeu`}>View my UI work <span aria-hidden="true">↗</span></a>
   </div>
 </Site>
 
@@ -90,9 +90,9 @@ const offers = [
 
     try {
       await navigator.clipboard.writeText(username.textContent);
-      status.textContent = 'Pseudo copié.';
+      status.textContent = 'Username copied.';
     } catch {
-      status.textContent = 'Tu peux sélectionner le pseudo pour le copier.';
+      status.textContent = 'Select the username to copy it manually.';
     }
   });
 </script>

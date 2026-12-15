@@ -2,7 +2,7 @@ import { tradeArtwork } from './gallery';
 
 export const profile = {
   name: 'le_killeur338',
-  introduction: 'Je crée des interfaces, des scripts et des plugins pour Roblox Studio.',
+  introduction: 'I build user interfaces, scripts, and plugins for Roblox Studio.',
   contact: '',
   youtube: 'https://www.youtube.com/@Nebi_338',
 };
@@ -29,10 +29,10 @@ export const projects: Project[] = [
   {
     slug: 'quickui',
     title: 'QuickUi+',
-    category: 'Plugin Roblox Studio · UI',
-    summary: 'Un plugin pour créer, animer et redimensionner des interfaces dans Roblox Studio.',
-    role: 'Création et publication du plugin sur le Creator Store.',
-    contribution: 'QuickUi+ réunit un générateur de tweens pour les boutons et les textes, un animateur d’interfaces, un outil vectoriel et la mise à l’échelle automatique.',
+    category: 'Roblox Studio plugin · UI',
+    summary: 'A Roblox Studio plugin for building, animating, and resizing interfaces.',
+    role: 'I built the plugin and published it on the Creator Store.',
+    contribution: 'QuickUi+ includes a tween generator for buttons and text, a UI animator, a vector editor, and automatic scaling.',
     storeUrl: 'https://create.roblox.com/store/asset/70548097894276/Quickui',
     statsUrl: 'https://quickui-stats.lekilleur338.workers.dev/',
     youtubeId: 'gbvQhPKFvH4',
@@ -47,8 +47,8 @@ export const projects: Project[] = [
   {
     slug: tradeArtwork.slug,
     title: tradeArtwork.title,
-    category: 'Interface en jeu · Roblox Studio',
-    summary: 'Un prototype de fenêtre d’échange avec inventaire, quatre emplacements par offre et un statut d’attente pour chaque joueur.',
+    category: 'In-game UI · Roblox Studio',
+    summary: 'A trade window prototype with an inventory, four slots per offer, and a waiting status for each player.',
     image: {
       src: `media/galerie/${tradeArtwork.slug}.webp`,
       alt: tradeArtwork.alt,
@@ -57,17 +57,17 @@ export const projects: Project[] = [
   },
   {
     slug: 'panneau-parametres',
-    title: 'Panneau de paramètres',
-    category: 'Interface en jeu',
-    summary: 'Une démonstration vidéo d’un panneau de paramètres pour Roblox.',
+    title: 'Settings Panel',
+    category: 'In-game UI',
+    summary: 'A video demo of a settings panel for Roblox.',
     youtubeId: 'YMPzfQdNkDE',
     accent: 'pink',
   },
   {
     slug: 'test-tycoon',
-    title: 'Test de tycoon',
-    category: 'Prototype Roblox',
-    summary: 'Un aperçu en vidéo d’un test de tycoon dans Roblox.',
+    title: 'Tycoon Playtest',
+    category: 'Roblox prototype',
+    summary: 'A gameplay clip from a Roblox tycoon playtest.',
     youtubeId: '1B3oKr1wCK0',
     accent: 'lime',
   },

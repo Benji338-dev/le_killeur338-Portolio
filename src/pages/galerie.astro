@@ -5,19 +5,19 @@ import ArtworkGrid from '../layouts/ArtworkGrid.astro';
 import { artworkGroups, demos } from '../gallery';
 import { profile } from '../portfolio';
 ---
-<Site title={`Galerie · ${profile.name}`} description="Démonstrations Roblox Studio, interfaces de jeu et illustrations.">
+<Site title={`Gallery · ${profile.name}`} description="Roblox Studio demos, game interfaces, and illustrations.">
   <div class="gallery frame">
     <header class="gallery-header">
-      <h1>Galerie<span>.</span></h1>
-      <nav aria-label="Dans la galerie">
-        <a href="#demos">Démos Roblox</a>
+      <h1>Gallery<span>.</span></h1>
+      <nav aria-label="Gallery sections">
+        <a href="#demos">Roblox Demos</a>
         {artworkGroups.map((group) => (
-          <a href={`#${group.id}`}>{group.id === 'visuels-de-jeu' ? 'Visuels de jeu' : group.title}</a>
+          <a href={`#${group.id}`}>{group.id === 'visuels-de-jeu' ? 'Game Visuals' : group.title}</a>
         ))}
       </nav>
     </header>
     <section class="gallery-section" id="demos" aria-labelledby="titre-demos">
-      <h2 id="titre-demos">Démonstrations Roblox</h2>
+      <h2 id="titre-demos">Roblox Demos</h2>
       <div class="demo-grid">
         {demos.map((demo) => (
           <article class="card">
