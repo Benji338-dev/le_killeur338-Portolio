@@ -57,6 +57,7 @@ const artworkGroup = artworkGroups.find((group) => group.id === project.artworkG
     {project.statsUrl && (
       <section class="project-media" aria-labelledby="titre-stats">
         <h2 id="titre-stats">Statistiques d’utilisation</h2>
+        <p>Ces statistiques couvrent uniquement les installations de QuickUi+ pour lesquelles les requêtes HTTP ont été autorisées dans Roblox Studio. « Active now » indique combien de ces installations ont le panneau ouvert en ce moment.</p>
         <iframe
           class="stats-frame"
           src={project.statsUrl}
