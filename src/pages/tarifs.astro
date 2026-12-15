@@ -10,7 +10,8 @@ const offers = [
     examples: 'Menu de codes ou panneau de paramètres.',
     price: '1 000',
     unit: 'Robux / frame',
-    image: 'galerie/menu-codes-apercu.webp',
+    image: 'tarifs/stud-inventaire.webp',
+    imageAlt: 'Panneau d’inventaire violet et cartes à bordures colorées dans un décor Roblox style Stud.',
     accent: 'cyan',
   },
   {
@@ -20,6 +21,7 @@ const offers = [
     price: '2 500',
     unit: 'Robux / frame',
     image: 'galerie/interface-echange-apercu.webp',
+    imageAlt: '',
     accent: 'violet',
   },
   {
@@ -28,7 +30,8 @@ const offers = [
     examples: 'Barres de progression, compteurs et raccourcis.',
     price: '1 000',
     unit: 'Robux / HUD',
-    image: 'demos/progression-en-jeu.webp',
+    image: 'tarifs/hud-collection.webp',
+    imageAlt: 'HUD avec raccourcis à gauche, niveau et monnaie en bas à gauche et commandes de boosters en bas au centre.',
     accent: 'lime',
   },
 ];
@@ -44,7 +47,7 @@ const offers = [
       {offers.map((offer) => (
         <li class:list={['pricing-card', `pricing-${offer.accent}`]}>
           <div class="pricing-cover">
-            <img src={path(`media/${offer.image}`)} alt="" />
+            <img src={path(`media/${offer.image}`)} alt={offer.imageAlt} />
           </div>
           <div class="pricing-body">
             <h2>{offer.name}</h2>
@@ -125,6 +128,7 @@ const offers = [
   }
   .pricing-cover { aspect-ratio: 16 / 9; background: #151624; }
   .pricing-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pricing-cyan .pricing-cover img, .pricing-lime .pricing-cover img { object-fit: contain; }
   .pricing-body { padding: clamp(1rem, 2.4vw, 1.65rem); }
   .pricing-body h2 { margin: 0; font-size: 1.25rem; }
   .pricing-body p { margin: .6rem 0 0; line-height: 1.5; }
