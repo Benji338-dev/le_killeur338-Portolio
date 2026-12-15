@@ -1,8 +1,9 @@
 ---
 import Site from '../layouts/Site.astro';
 import DemoVideo from '../layouts/DemoVideo.astro';
+import ArtworkGrid from '../layouts/ArtworkGrid.astro';
 import { artworkGroups, demos } from '../gallery';
-import { path, profile } from '../portfolio';
+import { profile } from '../portfolio';
 ---
 <Site title={`Galerie · ${profile.name}`} description="Démonstrations Roblox Studio, interfaces de jeu et illustrations.">
   <div class="gallery frame">
@@ -10,8 +11,9 @@ import { path, profile } from '../portfolio';
       <h1>Galerie<span>.</span></h1>
       <nav aria-label="Dans la galerie">
         <a href="#demos">Démos Roblox</a>
-        <a href="#visuels-de-jeu">Visuels de jeu</a>
-        <a href="#illustrations">Illustrations</a>
+        {artworkGroups.map((group) => (
+          <a href={`#${group.id}`}>{group.id === 'visuels-de-jeu' ? 'Visuels de jeu' : group.title}</a>
+        ))}
       </nav>
     </header>
     <section class="gallery-section" id="demos" aria-labelledby="titre-demos">
@@ -31,16 +33,7 @@ import { path, profile } from '../portfolio';
     {artworkGroups.map((group) => (
       <section class="gallery-section" id={group.id} aria-labelledby={`titre-${group.id}`}>
         <h2 id={`titre-${group.id}`}>{group.title}</h2>
-        <div class="artwork-grid">
-          {group.items.map((art) => (
-            <figure class="artwork card">
-              <a href={path(`media/galerie/${art.slug}.webp`)} aria-label={`Agrandir : ${art.title}`}>
-                <img src={path(`media/galerie/${art.slug}-apercu.webp`)} alt={art.alt} loading="lazy" decoding="async" />
-              </a>
-              <figcaption>{art.title}</figcaption>
-            </figure>
-          ))}
-        </div>
+        <ArtworkGrid items={group.items} />
       </section>
     ))}
   </div>

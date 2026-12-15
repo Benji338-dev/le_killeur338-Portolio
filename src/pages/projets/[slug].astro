@@ -1,7 +1,8 @@
 ---
 import Site from '../../layouts/Site.astro';
 import DemoVideo from '../../layouts/DemoVideo.astro';
-import { demos } from '../../gallery';
+import ArtworkGrid from '../../layouts/ArtworkGrid.astro';
+import { artworkGroups, demos } from '../../gallery';
 import { mediaPath, path, profile, projects } from '../../portfolio';
 
 export function getStaticPaths() {
@@ -10,6 +11,7 @@ export function getStaticPaths() {
 
 const { project } = Astro.props;
 const demo = demos.find((item) => item.slug === project.demoSlug);
+const artworkGroup = artworkGroups.find((group) => group.id === project.artworkGroupId);
 ---
 <Site title={`${project.title} · ${profile.name}`} description={project.summary}>
   <article class="detail frame">
@@ -62,6 +64,12 @@ const demo = demos.find((item) => item.slug === project.demoSlug);
           loading="lazy"
         ></iframe>
         <a class="back-link" href={project.statsUrl}>Ouvrir les statistiques ↗</a>
+      </section>
+    )}
+    {artworkGroup && (
+      <section class="project-media" aria-labelledby="titre-captures">
+        <h2 id="titre-captures">Captures et visuels</h2>
+        <ArtworkGrid items={artworkGroup.items} />
       </section>
     )}
     {project.robloxUrl && <a class="button" href={project.robloxUrl}>Jouer sur Roblox <span aria-hidden="true">↗</span></a>}

@@ -19,13 +19,46 @@ export const demos = [
     title: 'Interface de consultation des lois',
     description: 'Aperçu en jeu d’un panneau qui affiche une liste de lois et leurs descriptions.',
   },
+  {
+    slug: 'index-et-battle-pass',
+    title: 'Index de cartes et Battle Pass',
+    description: 'Une démo filmée qui passe d’un index paginé de cartes au panneau du Battle Pass.',
+  },
+  {
+    slug: 'progression-en-jeu',
+    title: 'Progression en jeu',
+    description: 'Test en jeu avec une barre de progression, des déblocages et des effets visuels.',
+  },
 ] as const;
 
-export const artworkGroups = [
+export type Artwork = {
+  slug: string;
+  title: string;
+  alt: string;
+};
+
+export const artworkGroups: { id: string; title: string; items: Artwork[] }[] = [
+  {
+    id: 'quickui',
+    title: 'QuickUi+',
+    items: [
+      { slug: 'quickui-identite', title: 'Illustration QuickUi+', alt: 'Croissant violet et signe plus au-dessus du lettrage QuickUi.' },
+      { slug: 'quickui-logo-carre', title: 'Icône QuickUi+', alt: 'Icône carrée noire avec un croissant et un signe plus violets.' },
+      { slug: 'quickui-preset-style', title: 'Preset Style', alt: 'Panneau d’application de styles avec options de couleur, de coins, de contour, de dégradé et de texte.' },
+      { slug: 'quickui-auto-scale', title: 'Auto Scale', alt: 'Panneau vert avec réglages du point d’ancrage, des coins et des proportions.' },
+      { slug: 'quickui-auto-tween', title: 'Auto Tween', alt: 'Panneau de sélection des animations de survol et de clic pour les boutons.' },
+      { slug: 'quickui-vectoriel', title: 'Éditeur vectoriel', alt: 'Forme blanche sélectionnée avec des poignées et une liste de calques dans Roblox Studio.' },
+      { slug: 'quickui-surfacegui', title: 'Conversion ScreenGui vers SurfaceGui', alt: 'Panneau de sélection d’une interface, d’une pièce et de sa face pour la conversion.' },
+    ],
+  },
   {
     id: 'visuels-de-jeu',
     title: 'Interfaces et visuels de jeu',
     items: [
+      { slug: 'interface-rebirth', title: 'Interface Rebirth', alt: 'Panneau violet avec multiplicateurs, prérequis, barre de progression et boutons Rebirth et Skip.' },
+      { slug: 'raccourcis-menu', title: 'Raccourcis de menu', alt: 'Six boutons illustrés pour Rebirth, Trade, Index, Quest, Codes et Settings.' },
+      { slug: 'recompenses-et-admin', title: 'Récompenses et administration', alt: 'Deux panneaux pour les récompenses de temps de jeu et les actions d’administration.' },
+      { slug: 'niveaux-et-rangs', title: 'Niveaux et rangs', alt: 'Trois emblèmes violets pour les niveaux 15, 16 et 17.' },
       { slug: 'movie-td', title: 'Movie TD', alt: 'Écran de chargement violet avec un clap de cinéma et un bouton Skip.' },
       { slug: 'menu-codes', title: 'Menu Codes', alt: 'Panneau sombre et rouge avec un champ de saisie de code.' },
       { slug: 'port-navire', title: 'Port et navire', alt: 'Voilier amarré devant un port fortifié, sur une mer turquoise.' },
