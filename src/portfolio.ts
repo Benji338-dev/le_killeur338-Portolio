@@ -48,7 +48,7 @@ export const projects: Project[] = [
     slug: tradeArtwork.slug,
     title: tradeArtwork.title,
     category: 'Interface en jeu · Roblox Studio',
-    summary: 'Un prototype de fenêtre d’échange avec un inventaire et une colonne d’offre pour chaque joueur.',
+    summary: 'Un prototype de fenêtre d’échange avec inventaire, quatre emplacements par offre et un statut d’attente pour chaque joueur.',
     image: {
       src: `media/galerie/${tradeArtwork.slug}.webp`,
       alt: tradeArtwork.alt,

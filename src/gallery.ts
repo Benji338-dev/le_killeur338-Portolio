@@ -68,7 +68,7 @@ export type Artwork = {
 export const tradeArtwork: Artwork = {
   slug: 'interface-echange',
   title: 'Interface d’échange',
-  alt: 'Écran d’échange dans Roblox Studio avec un inventaire à gauche et deux offres en colonnes, l’une violette et l’autre bleue.',
+  alt: 'Écran d’échange dans Roblox Studio avec inventaire, quatre emplacements par offre, état Waiting pour les deux joueurs et boutons Cancel et Confirm.',
 };
 
 export const artworkGroups: { id: string; title: string; items: Artwork[] }[] = [
